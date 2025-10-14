@@ -1,0 +1,9 @@
+/* Import base first */
+@import './base.css';
+
+/* Tailwind directives */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Extra global overrides if needed */
