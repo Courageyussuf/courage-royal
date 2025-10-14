@@ -1,7 +1,7 @@
 <template>
   <header class="header-section" :class="{ scrolled: scrolled }">
     <div class="container">
-      <div class="header-content">
+      <div class="header-content" :style="{ height: headerHeight }">
         <router-link to="/" class="logo-row" @click="closeMenu">
           <img
             src="@/assets/images/crl-logo.png"
@@ -65,7 +65,7 @@
     </div>
 
     <Transition name="slide">
-      <div v-if="isMenuOpen" class="mobile-menu-overlay">
+      <div v-if="isMenuOpen" class="mobile-menu-overlay" :style="{ top: headerHeight }">
         <ul class="mobile-nav-links-container">
           <li>
             <router-link to="/about" class="mobile-nav-link" @click="closeMenu"
@@ -113,6 +113,12 @@ const { isMenuOpen, toggleMenu, closeMenu } = inject("menuState");
 const audio = ref(new Audio("/audio/courage-logistics-jingle.mp3"));
 const isPlaying = ref(false);
 const scrolled = ref(false);
+const headerHeight = ref(window.innerWidth > 991 ? "80px" : "60px");
+
+const updateHeaderHeight = () => {
+  headerHeight.value = window.innerWidth > 991 ? "80px" : "60px";
+  document.body.style.paddingTop = headerHeight.value;
+};
 
 const toggleJingle = () => {
   if (isPlaying.value) {
@@ -135,17 +141,15 @@ const handleScroll = () => {
 onMounted(() => {
   audio.value.addEventListener("ended", handleAudioEnd);
   window.addEventListener("scroll", handleScroll, { passive: true });
-  if (document.body) {
-    document.body.style.paddingTop = "80px";
-  }
+  window.addEventListener("resize", updateHeaderHeight);
+  updateHeaderHeight();
 });
 
 onUnmounted(() => {
   audio.value.removeEventListener("ended", handleAudioEnd);
   window.removeEventListener("scroll", handleScroll);
-  if (document.body) {
-    document.body.style.paddingTop = "";
-  }
+  window.removeEventListener("resize", updateHeaderHeight);
+  document.body.style.paddingTop = "";
 });
 </script>
 
@@ -190,7 +194,6 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 80px;
 }
 
 .logo-row {
@@ -220,7 +223,7 @@ onUnmounted(() => {
 
 @media (max-width: 991px) {
   .logo-image {
-    height: 30px;
+    height: 25px;
   }
 }
 
@@ -232,7 +235,7 @@ onUnmounted(() => {
 
 @media (max-width: 991px) {
   .logo-text {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
   }
 }
 
@@ -462,6 +465,14 @@ onUnmounted(() => {
   box-shadow: 0 4px 12px rgba(34, 197, 94, 0.1);
 }
 
+@media (max-width: 991px) {
+  .mobile-jingle-btn {
+    width: 40px;
+    height: 40px;
+    margin: 0 0.5rem;
+  }
+}
+
 .mobile-jingle-btn:hover {
   background: rgba(255, 255, 255, 0.3);
   transform: scale(1.1);
@@ -480,6 +491,13 @@ onUnmounted(() => {
   transition: color var(--transition);
 }
 
+@media (max-width: 991px) {
+  .mobile-truck-icon {
+    width: 18px;
+    height: 18px;
+  }
+}
+
 .mobile-jingle-btn:hover .mobile-truck-icon {
   color: var(--golden-yield) !important;
   stroke: var(--golden-yield) !important;
@@ -496,6 +514,14 @@ onUnmounted(() => {
   top: 50%;
   left: 50%;
   transition: color var(--transition);
+}
+
+@media (max-width: 991px) {
+  .mobile-play-icon,
+  .mobile-pause-icon {
+    width: 10px;
+    height: 10px;
+  }
 }
 
 .mobile-jingle-btn:hover .mobile-play-icon,
@@ -524,6 +550,13 @@ onUnmounted(() => {
   position: relative;
 }
 
+@media (max-width: 991px) {
+  .mobile-menu-btn {
+    width: 40px;
+    height: 40px;
+  }
+}
+
 .mobile-menu-btn:hover {
   background: rgba(255, 255, 255, 0.3);
 }
@@ -547,6 +580,13 @@ onUnmounted(() => {
   color: #fff;
 }
 
+@media (max-width: 991px) {
+  .menu-icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
 .green-icon {
   color: var(--color-primary) !important;
   stroke: var(--color-primary) !important;
@@ -562,6 +602,13 @@ onUnmounted(() => {
   transition: transform var(--transition);
 }
 
+@media (max-width: 991px) {
+  .dropdown-arrow {
+    width: 14px;
+    height: 14px;
+  }
+}
+
 .mobile-menu-btn:hover .dropdown-arrow {
   transform: rotate(180deg);
   opacity: 1;
@@ -569,7 +616,6 @@ onUnmounted(() => {
 
 .mobile-menu-overlay {
   position: fixed;
-  top: 80px;
   left: 0;
   width: 100%;
   max-height: 80vh;
