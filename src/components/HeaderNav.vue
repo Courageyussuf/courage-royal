@@ -525,6 +525,7 @@ onUnmounted(() => {
   cursor: pointer;
   transition: var(--transition);
   position: relative;
+  flex-shrink: 0;
 }
 
 .mobile-menu-btn:hover {
@@ -534,6 +535,12 @@ onUnmounted(() => {
 @media (min-width: 992px) {
   .mobile-menu-btn {
     display: none;
+  }
+}
+
+@media (max-width: 991px) {
+  .mobile-menu-btn {
+    margin-left: -2rem;
   }
 }
 
@@ -576,7 +583,7 @@ onUnmounted(() => {
   left: 0;
   width: 100%;
   max-height: 80vh;
-  background: var(--resolution-green);
+  background: #ffffff;
   z-index: 99;
   padding: 2rem;
   display: flex;
@@ -600,7 +607,7 @@ onUnmounted(() => {
 }
 
 .mobile-nav-link {
-  color: var(--color-text);
+  color: var(--resolution-green);
   text-decoration: none;
   font-size: 1.5rem;
   font-weight: 700;
@@ -616,7 +623,7 @@ onUnmounted(() => {
 
 .mobile-cta-section {
   padding-top: 1.5rem;
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -630,7 +637,7 @@ onUnmounted(() => {
 }
 
 .mobile-contact-number {
-  color: var(--color-text);
+  color: var(--resolution-green);
   text-decoration: none;
   font-size: 1.1rem;
   font-weight: 600;

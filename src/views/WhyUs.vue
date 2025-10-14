@@ -22,7 +22,12 @@
               Unmatched reliability, innovation, and customer satisfaction.
             </p>
             <div class="hero-cta">
-              <button class="btn-primary btn-3d">Discover More</button>
+              <button class="btn-primary btn-3d" @click="goToServices">
+                Explore Our Services
+              </button>
+              <button class="btn-primary btn-3d" @click="openCaseStudiesModal">
+                View Case Studies
+              </button>
             </div>
           </div>
         </div>
@@ -70,16 +75,69 @@
       </section>
     </main>
     <FooterSection />
+
+    <!-- Case Studies Modal -->
+    <div
+      v-if="caseStudiesModalVisible"
+      class="modal-overlay"
+      @click.self="closeCaseStudiesModal"
+    >
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title">Our Success Stories: Case Studies</h3>
+          <button @click="closeCaseStudiesModal" class="close-btn">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="modal-details">
+            <p class="modal-description">
+              Discover how Courage Royal Logistics has transformed challenges into
+              triumphs for our clients. From optimizing supply chains to delivering
+              sustainable solutions, our case studies showcase real-world impact and
+              proven results across diverse industries.
+            </p>
+            <ul class="modal-features">
+              <li>
+                Reduced shipping costs by 35% for a Midwest manufacturer through
+                AI-optimized routing.
+              </li>
+              <li>
+                Achieved 99% on-time delivery for e-commerce giant, handling peak-season
+                surges seamlessly.
+              </li>
+              <li>
+                Implemented green logistics for a food distributor, cutting emissions by
+                40% while maintaining freshness.
+              </li>
+              <li>
+                Streamlined cross-border operations for automotive supplier, saving 25% in
+                transit times.
+              </li>
+              <li>
+                Custom brokerage solutions for retail chain, expanding market reach with
+                zero compliance issues.
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button @click="goToContact" class="contact-btn btn-3d btn-primary">
+            Request Full Case Study Access
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
 <script setup>
 import { ref, onMounted } from "vue";
+import { useRouter } from "vue-router";
 import Chart from "chart.js/auto";
 import { Clock, Shield, Leaf, Headphones } from "lucide-vue-next";
 import HeaderNav from "../components/HeaderNav.vue";
 import FooterSection from "../components/FooterSection.vue";
 
+const router = useRouter();
 const chartRef = ref(null);
 
 const advantages = ref([
@@ -108,6 +166,24 @@ const advantages = ref([
     color: "var(--color-primary)",
   },
 ]);
+
+const caseStudiesModalVisible = ref(false);
+
+const goToServices = () => {
+  router.push("/services");
+};
+
+const openCaseStudiesModal = () => {
+  caseStudiesModalVisible.value = true;
+};
+
+const closeCaseStudiesModal = () => {
+  caseStudiesModalVisible.value = false;
+};
+
+const goToContact = () => {
+  router.push("/contact");
+};
 
 onMounted(() => {
   const ctx = chartRef.value.getContext("2d");
@@ -449,6 +525,128 @@ onMounted(() => {
   transform: rotateY(5deg) translateZ(20px);
 }
 
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+  background: var(--color-background);
+  border-radius: 20px;
+  max-width: 600px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+  transform-style: preserve-3d;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  animation: slideInUp 0.4s ease-out;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-gray);
+  border-radius: 20px 20px 0 0;
+}
+
+.modal-title {
+  font-size: 1.75rem;
+  color: var(--color-primary);
+  margin: 0;
+  font-weight: 700;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: #6b7280;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+  background: var(--color-accent-light);
+  color: var(--color-accent);
+}
+
+.modal-body {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.modal-details {
+  flex-grow: 1;
+}
+
+.modal-description {
+  font-size: 1.125rem;
+  color: var(--color-dark-gray);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.modal-features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.modal-features li {
+  padding: 0.75rem 0;
+  padding-left: 1.5rem;
+  position: relative;
+  color: #4b5563;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.modal-features li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: var(--color-primary);
+  font-weight: bold;
+}
+
+.modal-footer {
+  padding: 1.5rem;
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+  background: var(--color-gray);
+  border-radius: 0 0 20px 20px;
+}
+
+.contact-btn {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
 /* Animations */
 @keyframes fadeInUp {
   from {
@@ -469,6 +667,15 @@ onMounted(() => {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 
@@ -504,6 +711,19 @@ onMounted(() => {
   .chart-container {
     height: 300px;
     padding: 1rem;
+  }
+
+  .modal-content {
+    width: 95%;
+    max-height: 90vh;
+  }
+
+  .modal-body {
+    padding: 1.5rem;
+  }
+
+  .modal-title {
+    font-size: 1.5rem;
   }
 }
 
