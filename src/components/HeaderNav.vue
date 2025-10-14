@@ -201,7 +201,6 @@ onUnmounted(() => {
   color: var(--color-text);
   transition: color var(--transition);
   margin-left: -8rem;
-  flex-shrink: 0;
 }
 
 .logo-row:hover {
@@ -217,23 +216,21 @@ onUnmounted(() => {
 .logo-image {
   height: 45px;
   width: auto;
-  flex-shrink: 0;
+}
+
+@media (max-width: 991px) {
+  .logo-image {
+    height: 30px;
+  }
 }
 
 .logo-text {
   font-size: 1.6rem;
   font-weight: 800;
   color: var(--color-text);
-  white-space: nowrap;
 }
 
-@media (max-width: 768px) {
-  .logo-text {
-    font-size: 1.4rem;
-  }
-}
-
-@media (max-width: 480px) {
+@media (max-width: 991px) {
   .logo-text {
     font-size: 1.2rem;
   }
@@ -525,7 +522,6 @@ onUnmounted(() => {
   cursor: pointer;
   transition: var(--transition);
   position: relative;
-  flex-shrink: 0;
 }
 
 .mobile-menu-btn:hover {
@@ -535,12 +531,6 @@ onUnmounted(() => {
 @media (min-width: 992px) {
   .mobile-menu-btn {
     display: none;
-  }
-}
-
-@media (max-width: 991px) {
-  .mobile-menu-btn {
-    margin-left: -2rem;
   }
 }
 
@@ -595,6 +585,12 @@ onUnmounted(() => {
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
 }
 
+@media (max-width: 991px) {
+  .mobile-menu-overlay {
+    background: #ffffff;
+  }
+}
+
 .mobile-nav-links-container {
   list-style: none;
   padding: 0;
@@ -607,7 +603,7 @@ onUnmounted(() => {
 }
 
 .mobile-nav-link {
-  color: var(--resolution-green);
+  color: #333333;
   text-decoration: none;
   font-size: 1.5rem;
   font-weight: 700;
@@ -623,7 +619,7 @@ onUnmounted(() => {
 
 .mobile-cta-section {
   padding-top: 1.5rem;
-  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  border-top: 1px solid #e5e5e5;
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -637,7 +633,7 @@ onUnmounted(() => {
 }
 
 .mobile-contact-number {
-  color: var(--resolution-green);
+  color: #333333;
   text-decoration: none;
   font-size: 1.1rem;
   font-weight: 600;
