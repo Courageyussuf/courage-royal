@@ -1,4 +1,4 @@
-// src/views/Contact.vue
+<!-- src/views/Contact.vue -->
 <template>
   <div class="contact-page">
     <HeaderNav />
@@ -67,7 +67,7 @@
             </div>
             <div class="contact-info">
               <div class="info-3d">
-                <h2 class="info-title">Our Locations</h2>
+                <h2 class="info-title">Our Contact Details</h2>
                 <div class="info-item">
                   <div class="icon-wrapper">
                     <svg
@@ -93,9 +93,17 @@
                     </svg>
                   </div>
                   <div class="info-text">
-                    <h3>Phone</h3>
-                    <p>+1 (317) 555-1234</p>
-                    <p>+1 (317) 555-1235</p>
+                    <h3>Phone (Click to Chat on WhatsApp)</h3>
+                    <p>
+                      <a href="https://wa.me/13179978303" target="_blank" rel="noopener">
+                        Office: +1 (317) 997-8303
+                      </a>
+                    </p>
+                    <p>
+                      <a href="https://wa.me/13176660566" target="_blank" rel="noopener">
+                        Personal: +1 (317) 666-0566
+                      </a>
+                    </p>
                   </div>
                 </div>
                 <div class="info-item">
@@ -124,7 +132,11 @@
                   </div>
                   <div class="info-text">
                     <h3>Email</h3>
-                    <p>info@courageroyallogistics.com</p>
+                    <p>
+                      <a href="mailto:operations@courageroyallogistics.com">
+                        operations@courageroyallogistics.com
+                      </a>
+                    </p>
                   </div>
                 </div>
                 <div class="info-item">
@@ -153,7 +165,8 @@
                   </div>
                   <div class="info-text">
                     <h3>Address</h3>
-                    <p>123 Logistics Lane, Indianapolis, IN 46201</p>
+                    <p>123 Logistics Lane</p>
+                    <p>Avon, IN 46123</p>
                   </div>
                 </div>
               </div>
@@ -168,7 +181,7 @@
           <div class="map-container">
             <div class="map-3d">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3069.927!2d-86.158!3d39.768!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x886ca5!2sIndianapolis%2C%20IN!5e0!3m2!1sen!2sus!4v1630000000000"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3061.542362927158!2d-86.39958292384963!3d39.762779971523!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x886b5e7f1e4b9b8d%3A0x5e5f5e5f5e5f5e5f!2sAvon%2C%20IN%2046123!5e0!3m2!1sen!2sus!4v1728000000000"
                 width="100%"
                 height="100%"
                 style="border: 0; border-radius: 0"
@@ -200,8 +213,23 @@ const form = ref({
 const formRef = ref(null);
 
 const submitForm = () => {
-  // Handle form submission (e.g., API call)
-  alert("Message sent! We'll get back to you soon.");
+  const subject = encodeURIComponent(`Inquiry from ${form.value.name}`);
+  const body = encodeURIComponent(
+    `Name: ${form.value.name}\n` +
+    `Email: ${form.value.email}\n` +
+    `Phone: ${form.value.phone || 'Not provided'}\n\n` +
+    `Message:\n${form.value.message}`
+  );
+
+  const mailtoLink = `mailto:operations@courageroyallogistics.com?subject=${subject}&body=${body}`;
+
+  // Open default email client with pre-filled details
+  window.location.href = mailtoLink;
+
+  // Optional: Show success message
+  alert("Opening your email client to send the message. Thank you!");
+
+  // Reset form
   form.value = { name: "", email: "", phone: "", message: "" };
 };
 
@@ -541,6 +569,17 @@ onMounted(() => {
   margin: 0;
   color: var(--color-dark-gray);
   line-height: 1.6;
+}
+
+.info-text a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.info-text a:hover {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
 }
 
 /* Map Section */

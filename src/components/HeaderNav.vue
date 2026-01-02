@@ -1,3 +1,4 @@
+<!-- src/components/HeaderNav.vue -->
 <template>
   <header class="header-section" :class="{ scrolled: scrolled }">
     <div class="container">
@@ -32,27 +33,13 @@
           <div class="contact-info">
             <Phone class="contact-icon" />
             <div class="phone-numbers">
-              <a href="tel:+13175551234" class="contact-number">+1 (317) 555-1234</a>
+              <a href="tel:+13179978303" class="contact-number">+1 (317) 997-8303</a>
+              <a href="tel:+13176660566" class="contact-number secondary">+1 (317) 666-0566</a>
             </div>
           </div>
-          <router-link to="/quote" class="cta-button">Get Quote</router-link>
-          <button
-            class="jingle-btn desktop-jingle-btn"
-            @click="toggleJingle"
-            title="Play Jingle"
-            :aria-label="isPlaying ? 'Pause Jingle' : 'Play Jingle'"
-          >
-            <Truck class="truck-icon" />
-            <Play v-if="!isPlaying" class="play-icon" />
-            <Pause v-else class="pause-icon" />
-          </button>
+          <!-- Now directs to Contact page -->
+          <router-link to="/contact" class="cta-button">Get Quote</router-link>
         </div>
-
-        <button class="mobile-jingle-btn" @click="toggleJingle" title="Play Jingle">
-          <Truck class="truck-icon mobile-truck-icon" />
-          <Play v-if="!isPlaying" class="play-icon mobile-play-icon green-icon" />
-          <Pause v-else class="pause-icon mobile-pause-icon green-icon" />
-        </button>
 
         <button class="mobile-menu-btn" @click="toggleMenu">
           <div class="hamburger-wrapper">
@@ -90,12 +77,11 @@
         </ul>
         <div class="mobile-cta-section">
           <div class="mobile-contact-numbers">
-            <a href="tel:+13175551234" class="mobile-contact-number">+1 (317) 555-1234</a>
-            <a href="tel:+13175551235" class="mobile-contact-number secondary"
-              >+1 (317) 555-1235</a
-            >
+            <a href="tel:+13179978303" class="mobile-contact-number">+1 (317) 997-8303</a>
+            <a href="tel:+13176660566" class="mobile-contact-number secondary">+1 (317) 666-0566</a>
           </div>
-          <router-link to="/quote" class="cta-button mobile-cta-button" @click="closeMenu"
+          <!-- Mobile Get Quote also goes to Contact page -->
+          <router-link to="/contact" class="cta-button mobile-cta-button" @click="closeMenu"
             >Get Quote</router-link
           >
         </div>
@@ -105,13 +91,11 @@
 </template>
 
 <script setup>
-import { Menu, Phone, X, ChevronDown, Truck, Play, Pause } from "lucide-vue-next";
+import { Menu, Phone, X, ChevronDown } from "lucide-vue-next";
 import { inject, ref, onMounted, onUnmounted } from "vue";
 
 const { isMenuOpen, toggleMenu, closeMenu } = inject("menuState");
 
-const audio = ref(new Audio("/audio/courage-logistics-jingle.mp3"));
-const isPlaying = ref(false);
 const scrolled = ref(false);
 const headerHeight = ref(window.innerWidth > 991 ? "80px" : "60px");
 
@@ -120,33 +104,17 @@ const updateHeaderHeight = () => {
   document.body.style.paddingTop = headerHeight.value;
 };
 
-const toggleJingle = () => {
-  if (isPlaying.value) {
-    audio.value.pause();
-    audio.value.currentTime = 0;
-  } else {
-    audio.value.play().catch((e) => console.error("Audio play failed:", e));
-  }
-  isPlaying.value = !isPlaying.value;
-};
-
-const handleAudioEnd = () => {
-  isPlaying.value = false;
-};
-
 const handleScroll = () => {
   scrolled.value = window.scrollY > 0;
 };
 
 onMounted(() => {
-  audio.value.addEventListener("ended", handleAudioEnd);
   window.addEventListener("scroll", handleScroll, { passive: true });
   window.addEventListener("resize", updateHeaderHeight);
   updateHeaderHeight();
 });
 
 onUnmounted(() => {
-  audio.value.removeEventListener("ended", handleAudioEnd);
   window.removeEventListener("scroll", handleScroll);
   window.removeEventListener("resize", updateHeaderHeight);
   document.body.style.paddingTop = "";
@@ -367,173 +335,6 @@ onUnmounted(() => {
   background: #22c55e;
   transform: translateY(-2px);
   box-shadow: 0 6px 15px rgba(234, 179, 8, 0.6);
-}
-
-.desktop-jingle-btn {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  width: 45px;
-  height: 45px;
-  background: var(--color-primary);
-  border: 1px solid var(--golden-yield);
-  border-radius: 50%;
-  cursor: pointer;
-  transition: var(--transition);
-  position: relative;
-  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
-}
-
-.desktop-jingle-btn:hover {
-  background: var(--green-dark);
-  transform: scale(1.1);
-  border-color: var(--golden-yield);
-  box-shadow: 0 6px 15px rgba(34, 197, 94, 0.4);
-}
-
-.desktop-jingle-btn:active {
-  animation: flash 0.2s ease;
-}
-
-@keyframes flash {
-  0% {
-    opacity: 0.7;
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.2);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.truck-icon {
-  width: 20px;
-  height: 20px;
-  color: #fff !important;
-  stroke: #fff !important;
-  transition: color var(--transition);
-}
-
-.desktop-jingle-btn:hover .truck-icon {
-  color: var(--golden-yield) !important;
-  stroke: var(--golden-yield) !important;
-}
-
-.play-icon,
-.pause-icon {
-  position: absolute;
-  font-size: 0.6rem;
-  color: #fff !important;
-  stroke: #fff !important;
-  transform: translate(-50%, -50%);
-  top: 50%;
-  left: 50%;
-  transition: color var(--transition);
-  width: 12px;
-  height: 12px;
-}
-
-.desktop-jingle-btn:hover .play-icon,
-.desktop-jingle-btn:hover .pause-icon {
-  color: var(--golden-yield) !important;
-  stroke: var(--golden-yield) !important;
-}
-
-@media (min-width: 992px) {
-  .desktop-jingle-btn {
-    display: flex;
-  }
-}
-
-.mobile-jingle-btn {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  width: 45px;
-  height: 45px;
-  background: rgba(255, 255, 255, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  border-radius: 50%;
-  cursor: pointer;
-  transition: var(--transition);
-  position: relative;
-  color: var(--color-primary);
-  margin: 0 1rem;
-  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.1);
-}
-
-@media (max-width: 991px) {
-  .mobile-jingle-btn {
-    width: 40px;
-    height: 40px;
-    margin: 0 0.5rem;
-  }
-}
-
-.mobile-jingle-btn:hover {
-  background: rgba(255, 255, 255, 0.3);
-  transform: scale(1.1);
-  box-shadow: 0 6px 15px rgba(34, 197, 94, 0.2);
-}
-
-.mobile-jingle-btn:active {
-  animation: flash 0.2s ease;
-}
-
-.mobile-truck-icon {
-  width: 20px;
-  height: 20px;
-  color: var(--color-primary) !important;
-  stroke: var(--color-primary) !important;
-  transition: color var(--transition);
-}
-
-@media (max-width: 991px) {
-  .mobile-truck-icon {
-    width: 18px;
-    height: 18px;
-  }
-}
-
-.mobile-jingle-btn:hover .mobile-truck-icon {
-  color: var(--golden-yield) !important;
-  stroke: var(--golden-yield) !important;
-}
-
-.mobile-play-icon,
-.mobile-pause-icon {
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  color: var(--color-primary) !important;
-  stroke: var(--color-primary) !important;
-  transform: translate(-50%, -50%);
-  top: 50%;
-  left: 50%;
-  transition: color var(--transition);
-}
-
-@media (max-width: 991px) {
-  .mobile-play-icon,
-  .mobile-pause-icon {
-    width: 10px;
-    height: 10px;
-  }
-}
-
-.mobile-jingle-btn:hover .mobile-play-icon,
-.mobile-jingle-btn:hover .mobile-pause-icon {
-  color: var(--golden-yield) !important;
-  stroke: var(--golden-yield) !important;
-}
-
-@media (max-width: 991px) {
-  .mobile-jingle-btn {
-    display: flex;
-  }
 }
 
 .mobile-menu-btn {

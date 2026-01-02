@@ -135,13 +135,14 @@
             <div class="contact-item">
               <Phone class="contact-icon contact-icon-green" />
               <div>
-                <p>+1 (317) 555-1234</p>
+                <p>Office: +1 (317) 997-8303</p>
+                <p>Personal: +1 (317) 666-0566</p>
               </div>
             </div>
             <div class="contact-item">
               <Mail class="contact-icon contact-icon-green" />
               <div>
-                <p>info@courageroyal.com</p>
+                <p>operations@courageroyallogistics.com</p>
               </div>
             </div>
           </div>
@@ -208,15 +209,21 @@
         <div class="modal-contact">
           <p><strong>Get a Quote:</strong></p>
           <p>
-            Phone:
-            <router-link to="/quote" class="modal-link modal-link-red"
-              >+1 (317) 555-1234</router-link
+            Phone (Office):
+            <a href="tel:+13179978303" class="modal-link modal-link-red"
+              >+1 (317) 997-8303</a
+            >
+          </p>
+          <p>
+            Phone (Personal):
+            <a href="tel:+13176660566" class="modal-link modal-link-red"
+              >+1 (317) 666-0566</a
             >
           </p>
           <p>
             Email:
-            <a href="mailto:info@courageroyal.com" class="modal-link modal-link-red"
-              >info@courageroyal.com</a
+            <a href="mailto:operations@courageroyallogistics.com" class="modal-link modal-link-red"
+              >operations@courageroyallogistics.com</a
             >
           </p>
         </div>
